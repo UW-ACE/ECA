@@ -16,8 +16,12 @@ export async function getQueue(): Promise<string[]> {
 
 /**
  * Appends a theme to the back of the queue.
+ * @returns false (without writing anything) if text is blank or whitespace-only
  */
 export async function addTheme(text: string): Promise<boolean> {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+
   let entries: any[] = [];
   try {
     entries = await aceOffSchema.find({}).sort({ position: -1 }).limit(1);
@@ -28,7 +32,7 @@ export async function addTheme(text: string): Promise<boolean> {
   const nextPosition = entries.length > 0 ? entries[0].position + 1 : 0;
 
   try {
-    await new aceOffSchema({ message: text, position: nextPosition }).save();
+    await new aceOffSchema({ message: trimmed, position: nextPosition }).save();
   } catch (e) {
     console.error(e);
     return false;

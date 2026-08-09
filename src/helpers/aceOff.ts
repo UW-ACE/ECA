@@ -112,12 +112,12 @@ export async function cycleAceOffTheme(client: Client<true>, force: boolean): Pr
   }
 
   const queue = await getQueue();
-  const nextTheme = queue[0];
-  if (!nextTheme) {
+  if (queue.length === 0) {
     const notice = 'The ace-off theme queue is empty!';
     sendMessageToServer(client, CHANNEL_EXECGENERAL, notice);
     return notice;
   }
+  const nextTheme = queue[0];
 
   const posted = await sendMessageToServer(client, CHANNEL_ACEOFF, nextTheme);
   await setCurrentTheme(nextTheme, posted.id);

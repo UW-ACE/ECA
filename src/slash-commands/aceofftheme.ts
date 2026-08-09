@@ -31,13 +31,13 @@ export default {
     const emojis = interaction.options.getString('emojis', true);
     const wantsCredit = interaction.options.getBoolean('credit', true);
     console.log(theme, emojis, wantsCredit);
-    const intro = 'Got it! Your ace-off theme suggestion will look like this:\n';
     const post = buildThemePost(theme, emojis, wantsCredit ? interaction.user : null);
-
-    await addTheme(post);
+    const added = await addTheme(post);
 
     interaction.reply({
-      content: intro + post,
+      content: added
+        ? `Got it! Your ace-off theme suggestion will look like this:\n${post}`
+        : 'Something went wrong saving your theme suggestion -- please try again.',
       ephemeral: true,
     });
   },

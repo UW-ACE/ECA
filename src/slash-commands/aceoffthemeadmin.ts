@@ -69,8 +69,13 @@ export default {
         const emojis = interaction.options.getString('emojis', true);
         const creditedUser = interaction.options.getUser('credit');
         const post = buildThemePost(theme, emojis, creditedUser);
-        await addTheme(post);
-        interaction.reply({ content: `Added to the queue:\n${post}`, ephemeral: true });
+        const added = await addTheme(post);
+        interaction.reply({
+          content: added
+            ? `Added to the queue:\n${post}`
+            : 'Failed to add that theme to the queue.',
+          ephemeral: true,
+        });
         break;
       }
 
