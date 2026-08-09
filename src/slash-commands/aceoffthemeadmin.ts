@@ -83,7 +83,7 @@ export default {
         const index = interaction.options.getInteger('index', true);
         const removed = await removeThemeAt(index);
         interaction.reply({
-          content: removed ? `Removed:\n${removed}` : `No theme at index ${index}.`,
+          content: removed !== null ? `Removed:\n${removed}` : `No theme at index ${index}.`,
           ephemeral: true,
         });
         break;
