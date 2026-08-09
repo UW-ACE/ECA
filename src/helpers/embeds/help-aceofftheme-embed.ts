@@ -16,6 +16,10 @@ export function makeHelpAceOffThemeEmbed() {
     'Result',
     `ECA will pull from a pool of suggested ace off themes and will (eventually) post your theme into the <#${CHANNEL_ACEOFF}> chat!`
   );
+  embed.addField(
+    'Note',
+    `A theme only cycles to the next one once someone posts an audio submission in <#${CHANNEL_ACEOFF}> -- if nobody submits, it stays up another week!`
+  );
   embed.setFooter('For help with other commands, type /help or contact Plasmatic#0001');
   return embed;
 }

@@ -29,19 +29,16 @@ async function sendBirthdayMessage(client: Client<true>, channel: string) {
       }
     }
     if (!isActive) {
-      console.log(`Skipping sending happy birthday to ${user} on month: ${month}, day: ${day} -- user is not active`);
+      console.log(
+        `Skipping sending happy birthday to ${user} on month: ${month}, day: ${day} -- user is not active`
+      );
       continue;
     }
 
     console.log(`Happy birthday to ${user} on month: ${month}, day: ${day}`);
 
     try {
-      sendMessageToServer(
-        client,
-        channel,
-        `🥳 🎂 Happy ${user} day!!! 🎂 🥳`,
-        process.env.GUILD_ID
-      );
+      sendMessageToServer(client, channel, `🥳 🎂 Happy ${user} day!!! 🎂 🥳`);
     } catch (e) {
       console.error(e);
     }

@@ -96,3 +96,7 @@ Within the source directory `src/`, there are a number of paths that you should 
 * `slash-commands`: Contains all slash commands that ECA provides
 * `types.ts`: Contains core type definitions used in the bot, along with some typing-specific helper functions
 * `index.ts`: Bot entrypoint, initializes DB connection, registers commands and events, and starts the bot
+
+### Other Scripts
+
+* `scripts/migrate-aceoff-queue.js` - Migrate from old to new aceoff theme format. Use `mongosh <MONGO_URI> scripts/migrate-aceoff-queue.js` to execute.

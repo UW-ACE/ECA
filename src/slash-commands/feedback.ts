@@ -36,12 +36,7 @@ export default {
       date.getSeconds().toString().padStart(2, '0');
 
     const channelId = publicity === 'private' ? CHANNEL_PRIVATEFEEDBACK : CHANNEL_FEEDBACKBOOGIE;
-    sendMessageToServer(
-      client,
-      channelId,
-      `${currDate} @ ${currTime}: ${message}`,
-      process.env.GUILD_ID
-    );
+    sendMessageToServer(client, channelId, `${currDate} @ ${currTime}: ${message}`);
     interaction.reply({
       content: 'Sent! Thanks for the anonymous feedback!',
       ephemeral: true,

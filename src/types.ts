@@ -64,17 +64,3 @@ export function asNumber(obj: any): number {
     throw new Error('Object is not a number');
   }
 }
-
-/**
- * Coerces a generic object to a boolean, used for option value extraction
- *
- * @param obj Obj to check
- * @returns
- */
-export function asBoolean(obj: any): boolean {
-  if (typeof obj === 'boolean') {
-    return obj;
-  } else {
-    throw new Error('Object is not a boolean');
-  }
-}

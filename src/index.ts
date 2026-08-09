@@ -9,6 +9,7 @@ import 'dotenv/config';
 import { EcaInteraction, EcaSlashCommand } from './types';
 
 import AceOffThemeCommand from './slash-commands/aceofftheme';
+import AceOffThemeAdminCommand from './slash-commands/aceoffthemeadmin';
 import AppreciateCommand from './slash-commands/appreciate';
 import FeedbackCommand from './slash-commands/feedback';
 import HelpCommand from './slash-commands/help';
@@ -23,7 +24,33 @@ import SendBirthdayEvent from './events/sendBirthday';
 // -----------------------------------------CLIENT SETUP----------------------------------------------
 
 // Set up Client
-const intents = new Intents(32767);
+// Explicit list of every intent (v13 removed Intents.ALL) rather than the old `32767` magic
+// number, which was just "every intent that existed when it was written" (bits 0-14) and had
+// silently gone stale -- it predates MESSAGE_CONTENT, GUILD_SCHEDULED_EVENTS, and the
+// AUTO_MODERATION_* intents.
+const intents = new Intents([
+  Intents.FLAGS.GUILDS,
+  Intents.FLAGS.GUILD_MEMBERS, // privileged -- already enabled in the Developer Portal
+  Intents.FLAGS.GUILD_BANS,
+  Intents.FLAGS.GUILD_EMOJIS_AND_STICKERS,
+  Intents.FLAGS.GUILD_INTEGRATIONS,
+  Intents.FLAGS.GUILD_WEBHOOKS,
+  Intents.FLAGS.GUILD_INVITES,
+  Intents.FLAGS.GUILD_VOICE_STATES,
+  Intents.FLAGS.GUILD_PRESENCES, // privileged -- already enabled in the Developer Portal
+  Intents.FLAGS.GUILD_MESSAGES,
+  Intents.FLAGS.GUILD_MESSAGE_REACTIONS,
+  Intents.FLAGS.GUILD_MESSAGE_TYPING,
+  Intents.FLAGS.DIRECT_MESSAGES,
+  Intents.FLAGS.DIRECT_MESSAGE_REACTIONS,
+  Intents.FLAGS.DIRECT_MESSAGE_TYPING,
+  Intents.FLAGS.MESSAGE_CONTENT, // privileged -- must be enabled in the Developer Portal (Bot ->
+  // Privileged Gateway Intents -> Message Content Intent) or the gateway rejects login. Needed
+  // to read message.attachments for ace-off submission detection.
+  Intents.FLAGS.GUILD_SCHEDULED_EVENTS,
+  Intents.FLAGS.AUTO_MODERATION_CONFIGURATION,
+  Intents.FLAGS.AUTO_MODERATION_EXECUTION,
+]);
 const client = new Client({
   intents: intents,
   partials: ['MESSAGE', 'CHANNEL', 'REACTION'],
@@ -55,6 +82,7 @@ for (const event of EVENTS_LIST) {
 // Setup commands map
 const SLASH_COMMANDS_LIST = [
   AceOffThemeCommand,
+  AceOffThemeAdminCommand,
   AppreciateCommand,
   FeedbackCommand,
   HelpCommand,

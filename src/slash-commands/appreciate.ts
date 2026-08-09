@@ -42,12 +42,12 @@ export default {
 
     if (appreciated) {
       try {
-        sendMessageToServer(client, CHANNEL_GENERAL, `<@${appreciated}>`, process.env.PROD_ID);
+        sendMessageToServer(client, CHANNEL_GENERAL, `<@${appreciated}>`);
       } catch (e) {
         console.error(e);
       }
     }
-    sendEmbedToServer(client, CHANNEL_GENERAL, embed, process.env.PROD_ID);
+    sendEmbedToServer(client, CHANNEL_GENERAL, embed);
 
     interaction.reply({
       content: `Sent! And thank *you* for appreciating other ACE members. I appreciate you for that! ${EMOJI_CAT_LOVE}`,

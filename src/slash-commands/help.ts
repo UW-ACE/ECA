@@ -55,7 +55,7 @@ export default {
       embed = makeHelpEmbed();
     }
 
-    sendEmbedToServer(client, channel, embed, process.env.PROD_ID);
+    sendEmbedToServer(client, channel, embed);
 
     interaction.reply({
       content: 'Sent!',
