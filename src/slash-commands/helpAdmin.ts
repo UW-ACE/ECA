@@ -1,0 +1,38 @@
+import { EcaInteraction, EcaSlashCommand } from '../types';
+import { SlashCommandBuilder } from '@discordjs/builders';
+import { makeHelpAdminEmbed } from '../helpers/embeds/help-admin-embed';
+import { makeHelpEcaMessageEmbed } from '../helpers/embeds/help-eca-message-embed';
+import 'dotenv/config';
+
+export default {
+  level: 'mod',
+  data: new SlashCommandBuilder()
+    .setName('help-admin')
+    .setDescription("Find out ECA's admin-only commands")
+    .addStringOption((option) =>
+      option
+        .setName('command')
+        .setDescription('Pick a command to find out more')
+        .addChoices({ name: 'eca-message', value: 'eca-message' })
+    ),
+  execute: async (interaction: EcaInteraction) => {
+    const command = interaction.options.getString('command');
+
+    let embed;
+    switch (command) {
+      case 'eca-message':
+        process.env.GUILD_ID != process.env.PROD_ID && console.log('eca-message help');
+        embed = makeHelpEcaMessageEmbed();
+        break;
+      default:
+        process.env.GUILD_ID != process.env.PROD_ID && console.log('help-admin');
+        embed = makeHelpAdminEmbed();
+    }
+
+    // Replies ephemerally so only the admin who ran it sees the help.
+    await interaction.reply({
+      embeds: [embed],
+      ephemeral: true,
+    });
+  },
+} as EcaSlashCommand;

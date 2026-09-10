@@ -14,6 +14,7 @@ import AppreciateCommand from './slash-commands/appreciate';
 import EcaMessageCommand from './slash-commands/ecaMessage';
 import FeedbackCommand from './slash-commands/feedback';
 import HelpCommand from './slash-commands/help';
+import HelpAdminCommand from './slash-commands/helpAdmin';
 import MessageCommand from './slash-commands/message';
 import SetBirthdayCommand from './slash-commands/setBirthday';
 import StatusCommand from './slash-commands/status';
@@ -88,6 +89,7 @@ const SLASH_COMMANDS_LIST = [
   EcaMessageCommand,
   FeedbackCommand,
   HelpCommand,
+  HelpAdminCommand,
   MessageCommand,
   SetBirthdayCommand,
   StatusCommand,
