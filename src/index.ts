@@ -12,6 +12,7 @@ import AceOffThemeCommand from './slash-commands/aceofftheme';
 import AceOffThemeAdminCommand from './slash-commands/aceoffthemeadmin';
 import AppreciateCommand from './slash-commands/appreciate';
 import EcaMessageCommand from './slash-commands/ecaMessage';
+import EventAdminCommand from './slash-commands/eventAdmin';
 import FeedbackCommand from './slash-commands/feedback';
 import HelpCommand from './slash-commands/help';
 import HelpAdminCommand from './slash-commands/helpAdmin';
@@ -22,6 +23,8 @@ import StatusCommand from './slash-commands/status';
 import GetStatusEvent from './events/getStatus';
 import SendAceOffThemeEvent from './events/sendAceOffTheme';
 import SendBirthdayEvent from './events/sendBirthday';
+
+import { startScheduler } from './scheduler/scheduler';
 
 // -----------------------------------------CLIENT SETUP----------------------------------------------
 
@@ -87,6 +90,7 @@ const SLASH_COMMANDS_LIST = [
   AceOffThemeAdminCommand,
   AppreciateCommand,
   EcaMessageCommand,
+  EventAdminCommand,
   FeedbackCommand,
   HelpCommand,
   HelpAdminCommand,
@@ -159,6 +163,8 @@ client.once('ready', async () => {
       "[WARN] DEV Mode is active, commands will be prefixed with '_dev' and will be admin/exec only!"
     );
   }
+
+  startScheduler(client);
 
   console.log(`Bot is online! The start time is: ${new Date().toString()}`);
 });

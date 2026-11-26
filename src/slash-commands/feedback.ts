@@ -1,6 +1,6 @@
 import { EcaInteraction, EcaSlashCommand } from '../types';
 import { SlashCommandBuilder } from '@discordjs/builders';
-import { getTime } from '../helpers/time';
+import { now } from '../helpers/time';
 import { sendMessageToServer } from '../helpers/message';
 import { CHANNEL_PRIVATEFEEDBACK, CHANNEL_FEEDBACKBOOGIE } from '../helpers/channelConstants';
 import 'dotenv/config';
@@ -26,14 +26,9 @@ export default {
     const publicity = options.get('publicity').value;
     const message = options.get('message').value;
 
-    const date = getTime();
-    const currDate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
-    const currTime =
-      date.getHours() +
-      ':' +
-      date.getMinutes().toString().padStart(2, '0') +
-      ':' +
-      date.getSeconds().toString().padStart(2, '0');
+    const date = now();
+    const currDate = date.toFormat('yyyy-M-d');
+    const currTime = date.toFormat('H:mm:ss');
 
     const channelId = publicity === 'private' ? CHANNEL_PRIVATEFEEDBACK : CHANNEL_FEEDBACKBOOGIE;
     sendMessageToServer(client, channelId, `${currDate} @ ${currTime}: ${message}`);

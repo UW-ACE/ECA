@@ -10,6 +10,7 @@ export function makeHelpAdminEmbed() {
     '/eca-message',
     '·Make ECA post a new message, or edit a message ECA already sent.'
   );
+  embed.addField('/event-admin', '·See, add test, or cancel scheduled events.');
   embed.addField(
     'Want more detail on a command?',
     'Type `/help-admin`, then pick that command from the `command` option.'
