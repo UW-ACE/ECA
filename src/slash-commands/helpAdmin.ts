@@ -1,6 +1,7 @@
 import { EcaInteraction, EcaSlashCommand } from '../types';
 import { SlashCommandBuilder } from '@discordjs/builders';
 import { makeHelpAdminEmbed } from '../helpers/embeds/help-admin-embed';
+import { makeHelpBirthdayAdminEmbed } from '../helpers/embeds/help-birthday-admin-embed';
 import { makeHelpEcaMessageEmbed } from '../helpers/embeds/help-eca-message-embed';
 import { makeHelpEventAdminEmbed } from '../helpers/embeds/help-event-admin-embed';
 import 'dotenv/config';
@@ -15,6 +16,7 @@ export default {
         .setName('command')
         .setDescription('Pick a command to find out more')
         .addChoices(
+          { name: 'birthday-admin', value: 'birthday-admin' },
           { name: 'eca-message', value: 'eca-message' },
           { name: 'event-admin', value: 'event-admin' }
         )
@@ -24,6 +26,10 @@ export default {
 
     let embed;
     switch (command) {
+      case 'birthday-admin':
+        process.env.GUILD_ID != process.env.PROD_ID && console.log('birthday-admin help');
+        embed = makeHelpBirthdayAdminEmbed();
+        break;
       case 'eca-message':
         process.env.GUILD_ID != process.env.PROD_ID && console.log('eca-message help');
         embed = makeHelpEcaMessageEmbed();

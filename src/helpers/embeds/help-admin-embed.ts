@@ -6,6 +6,7 @@ export function makeHelpAdminEmbed() {
   embed.setColor('#42b3f5');
   embed.setTitle('🛠️ Admin Help 🛠️');
   embed.setDescription("Find out more about ECA's admin-only commands!");
+  embed.addField('/birthday-admin', "·Look up a member's birthday.");
   embed.addField(
     '/eca-message',
     '·Make ECA post a new message, or edit a message ECA already sent.'

@@ -11,6 +11,7 @@ import { EcaInteraction, EcaSlashCommand } from './types';
 import AceOffThemeCommand from './slash-commands/aceofftheme';
 import AceOffThemeAdminCommand from './slash-commands/aceoffthemeadmin';
 import AppreciateCommand from './slash-commands/appreciate';
+import BirthdayAdminCommand from './slash-commands/birthdayAdmin';
 import EcaMessageCommand from './slash-commands/ecaMessage';
 import EventAdminCommand from './slash-commands/eventAdmin';
 import FeedbackCommand from './slash-commands/feedback';
@@ -89,6 +90,7 @@ const SLASH_COMMANDS_LIST = [
   AceOffThemeCommand,
   AceOffThemeAdminCommand,
   AppreciateCommand,
+  BirthdayAdminCommand,
   EcaMessageCommand,
   EventAdminCommand,
   FeedbackCommand,
