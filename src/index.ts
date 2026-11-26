@@ -160,7 +160,7 @@ client.once('ready', async () => {
 
   if (process.env.ENV === 'DEV') {
     console.log(
-      "[WARN] DEV Mode is active, commands will be prefixed with '_dev' and will be admin/exec only!"
+      "[WARN] DEV Mode is active: commands are prefixed with 'dev_' (e.g. /dev_event-admin) and are admin/exec only. Scheduled birthday and ace-off theme events are off; /dev_event-admin add-test events still run."
     );
   }
 
