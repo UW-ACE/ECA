@@ -1,5 +1,5 @@
 import { Client, Message, Snowflake, TextChannel, User } from 'discord.js';
-import { CHANNEL_ACEOFF, CHANNEL_EXECGENERAL } from './channelConstants';
+import { CHANNEL_ACEOFF } from './channelConstants';
 import { sendMessageToServer } from './message';
 import { getCurrentTheme, setCurrentTheme } from '../db/aceOff/current';
 import { getQueue, removeThemeAt } from '../db/aceOff/queue';
@@ -96,26 +96,19 @@ export async function cycleAceOffTheme(client: Client<true>, force: boolean): Pr
     }
 
     if (!hasSubmission) {
-      const notice = `No submissions for the current ace-off theme ("${current.message}") -- keeping it up another week.`;
       // current.message may contain a "suggested by @user" mention (see buildThemePost) --
       // quoting it back here shouldn't re-ping that person, so mention parsing is disabled.
-      sendMessageToServer(client, CHANNEL_EXECGENERAL, {
-        content: notice,
-        allowedMentions: { parse: [] },
-      });
       sendMessageToServer(client, CHANNEL_ACEOFF, {
         content: `⏰ Reminder! This week's theme is still open -- send in your submissions before it cycles!\n${current.message}`,
         allowedMentions: { parse: [] },
       });
-      return notice;
+      return `No submissions for the current ace-off theme ("${current.message}") -- keeping it up another week.`;
     }
   }
 
   const queue = await getQueue();
   if (queue.length === 0) {
-    const notice = 'The ace-off theme queue is empty!';
-    sendMessageToServer(client, CHANNEL_EXECGENERAL, notice);
-    return notice;
+    return 'The ace-off theme queue is empty!';
   }
   const nextTheme = queue[0];
 
