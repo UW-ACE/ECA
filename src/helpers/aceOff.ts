@@ -99,7 +99,9 @@ export async function cycleAceOffTheme(client: Client<true>, force: boolean): Pr
       // current.message may contain a "suggested by @user" mention (see buildThemePost) --
       // quoting it back here shouldn't re-ping that person, so mention parsing is disabled.
       sendMessageToServer(client, CHANNEL_ACEOFF, {
-        content: `⏰ Reminder! This week's theme is still open -- send in your submissions before it cycles!\n${current.message}`,
+        content:
+          `⏰ Reminder! No submissions came in for the current theme, so it's staying up for another week!\n` +
+          `> ${current.message}`,
         allowedMentions: { parse: [] },
       });
       return `No submissions for the current ace-off theme ("${current.message}") -- keeping it up another week.`;
